@@ -1,0 +1,31 @@
+# Пример конфигурации. Секреты — в .env, не здесь.
+servers:
+  - name: web-01
+    host: 192.168.1.10
+    port: 22
+    user: deploy
+    key_path: ~/.ssh/id_rsa
+    paths: ["/", "/var/log"]
+disk:
+  threshold_percent: 85
+  paths: ["/"]
+backup:
+  jobs:
+    - {name: db-backup, src: /var/lib/postgresql/data, dst: /backups/db, method: tar, retention_days: 30}
+ad:
+  enabled: false
+  domain: example.local
+  inactive_days: 90
+  password_expiry_warn_days: 14
+  report_dir: reports
+uptime:
+  targets:
+    - {name: Google, target: 8.8.8.8, type: ping, timeout_sec: 2.0}
+    - {name: Site, target: https://example.com, type: https, timeout_sec: 5.0}
+  check_interval_sec: 60
+  db_path: data/uptime.db
+  anti_flap_failures: 3
+notifications:
+  telegram: {enabled: false}
+  email: {enabled: false, host: smtp.gmail.com, port: 587, use_tls: true, recipients: []}
+  throttle_minutes: 30

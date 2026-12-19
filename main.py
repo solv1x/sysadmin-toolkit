@@ -8,12 +8,20 @@ from app.config import load_config, CONFIG_PATH, CONFIG_EXAMPLE
 from app.ui.main_window import MainWindow
 
 
+def get_resource_path(relative: str) -> str:
+    """Путь к ресурсу с учётом onefile-режима PyInstaller."""
+    if hasattr(sys, "_MEIPASS"):
+        return str(Path(sys._MEIPASS) / relative)
+    return str(Path(__file__).parent / relative)
+
+
 def setup_logging() -> None:
     """Настроить логирование с ротацией."""
     Path("logs").mkdir(exist_ok=True)
     logger.remove()
-    logger.add(sys.stderr, level="INFO",
-               format="<green>{time:HH:mm:ss}</green> | <level>{level: <8}</level> | {message}")
+    if sys.stderr is not None:
+        logger.add(sys.stderr, level="INFO",
+                   format="<green>{time:HH:mm:ss}</green> | <level>{level: <8}</level> | {message}")
     logger.add("logs/app.log", rotation="10 MB", retention="7 days",
                level="DEBUG", encoding="utf-8")
 

@@ -31,7 +31,8 @@ class MainWindow(QMainWindow):
         self._init_statusbar()
         self._init_tabs()
         self._init_tray()
-        theme = Path(__file__).parent / "theme.qss"
+        from main import get_resource_path
+        theme = Path(get_resource_path("app/ui/theme.qss"))
         if theme.exists():
             self.setStyleSheet(theme.read_text(encoding="utf-8"))
 

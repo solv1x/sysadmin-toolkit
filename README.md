@@ -1,36 +1,45 @@
 # sysadmin-toolkit
 
-GUI (PySide6, тёмная тема) для мониторинга серверов: **Диски**, **Бэкапы**,
-**Active Directory**, **Uptime**. Логика в `modules/` (без Qt, тестируется из CLI),
-обёртки-потоки в `app/workers.py`, виджеты в `app/ui/` (MVP: виджет не содержит бизнес-логики).
+Десктопное GUI-приложение для мониторинга и обслуживания серверов. Объединяет 4 модуля в одном окне с тёмной темой, треем и уведомлениями.
 
-## Структура вкладки Диски
-Таблица Сервер/Путь/ГБ/%/Статус с цветовой индикацией порога, прогресс-бар,
-фильтр «только проблемные», экспорт CSV/JSON. Опрос — в QThreadPool.
+## Возможности
 
-## Структура вкладки Бэкапы
-Список jobs слева, детали справа, запуск выбранного/всех, ротация (хранить дней,
-валидация >=1), прогресс, красная строка + алерт в трее при ошибке.
+- **Диски** — мониторинг локальных и удалённых (SSH) разделов с цветовой индикацией загрузки и экспортом в CSV/JSON
+- **Бэкапы** — управление задачами резервного копирования (copy/tar/rsync) с ротацией и прогрессом
+- **Active Directory** — отчёты о пользователях и компьютерах (на Linux — заглушка)
+- **Uptime** — мониторинг доступности (ping/HTTP) с графиками latency и историей в SQLite
+- **Уведомления** — Telegram, Email, всплывающие в трее с throttling
+- **Трей** — сворачивание, цвет иконки меняется при алертах
 
-## Структура вкладки Active Directory
-На не-Windows — заглушка. Иначе кнопки отчётов (просроченные/истекающие пароли,
-неактивные учётки, без групп, оффлайн-ПК), таблица с сортировкой, сводка,
-экспорт HTML (Jinja2) и XLSX (openpyxl).
+## Установка и запуск (Linux)
 
-## Структура вкладки Uptime
-Таблица состояния (Target/Тип/Статус/Latency/Uptime%/Последняя проверка),
-демон в QThread с anti-flap, график matplotlib внутри окна (24ч/7д), SQLite.
+```bash
+git clone https://github.com/solv1x/sysadmin-toolkit.git
+cd sysadmin-toolkit
 
-## Запуск
-    python -m venv .venv
-    source .venv/bin/activate        # Windows: .venv\Scripts\activate
-    pip install -r requirements.txt
-    python main.py
-При первом старте создаются `config.yaml` и `.env` из примеров. Секреты — только в `.env`.
+python -m venv .venv
+source .venv/bin/activate
 
-## Сборка
-    pip install pyinstaller
-    pyinstaller pyinstaller.spec
+pip install --upgrade pip
+pip install -r requirements.txt
 
-## Тесты
-    pytest tests/
+python main.py
+```
+
+При первом запуске создаются `config.yaml` и `.env` из шаблонов.
+
+## Конфигурация
+
+**`config.yaml`** — основные настройки (серверы, пороги, задачи бэкапов, targets uptime).
+
+**`.env`** — секреты (токены Telegram, пароли SMTP). Никогда не коммитить!
+
+Примеры лежат в `config.yaml.example` и `.env.example`.
+
+## Зависимости
+
+Python 3.11+, PySide6, pydantic, paramiko, psutil, requests, loguru, matplotlib, openpyxl, jinja2.
+
+## Лицензия
+
+MIT

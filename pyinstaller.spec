@@ -8,4 +8,4 @@ a = Analysis(['main.py'], datas=datas,
     excludes=[], noarchive=False)
 pyz = PYZ(a.pure)
 exe = EXE(pyz, a.scripts, a.binaries, a.datas, [], name='sysadmin-toolkit',
-          console=False, upx=True)
+          console=False, upx=False)
